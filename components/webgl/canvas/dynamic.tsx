@@ -1,7 +1,7 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { Leva } from "leva"
+import dynamic from "next/dynamic"
 import { Suspense, useEffect, useState } from "react"
 import { cn } from "@/lib/styles/cn"
 
@@ -21,7 +21,7 @@ export default function DynamicCanvas() {
       <Leva collapsed />
       <div
         className={cn(
-          "pointer-events-none fixed top-0 left-0 z-50 h-lvh w-full overflow-hidden"
+          "pointer-events-none fixed top-0 left-0 z-50 h-lvh w-full overflow-hidden bg-[#BFB0E3]"
         )}
       >
         <Suspense

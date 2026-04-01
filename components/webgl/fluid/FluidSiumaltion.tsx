@@ -229,13 +229,13 @@ export const FluidSimulation = () => {
     paletteT,
     vec3(paletteABase.r, paletteABase.g, paletteABase.b),
     vec3(paletteBAmplitude.r, paletteBAmplitude.g, paletteBAmplitude.b),
-    vec3(paletteABase.r, paletteABase.g, 0),
+    vec3(paletteABase.r, paletteABase.g, 1),
     vec3(palettePhaseX, palettePhaseY, palettePhaseZ)
   )
   const baseColorNode = mix(
-    vec3(0.0, 0.0, 0.0),
+    vec3(1.0, 1.0, 1.0),
     velocityColor,
-    velocityLength.mul(velocityLength).mul(displayStrength).clamp(0, 1)
+    vec3(velocityColor.r, velocityColor.g, 0).mul(3.0).mul(1.0).clamp(0, 1)
   )
   const colorNode = baseColorNode
 

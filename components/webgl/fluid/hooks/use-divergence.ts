@@ -39,7 +39,7 @@ export const useDivergence = (
       const y0 = texture(velocity, uv.sub(vec2(0.0, px.y))).y
       const y1 = texture(velocity, uv.add(vec2(0.0, px.y))).y
 
-      const divergence = x1.sub(x0).add(y1.sub(y0)).div(10.0).div(dt)
+      const divergence = x1.sub(x0).add(y1.sub(y0)).div(2.0).div(dt)
 
       textureStore(
         writeText,
