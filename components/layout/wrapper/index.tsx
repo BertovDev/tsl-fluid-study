@@ -4,8 +4,6 @@
  * Customize the Header and Footer components for your project needs.
  */
 import cn from "clsx"
-import { Footer } from "@/components/layout/footer"
-import { Header } from "@/components/layout/header"
 import { Theme, type ThemeName } from "@/components/layout/theme"
 
 /**
@@ -48,7 +46,6 @@ export function Wrapper({
 }: WrapperProps) {
   return (
     <Theme theme={theme} global>
-      <Header />
       <main
         id="main-content"
         className={cn("relative flex grow flex-col", className)}
@@ -56,7 +53,6 @@ export function Wrapper({
       >
         {children}
       </main>
-      <Footer />
     </Theme>
   )
 }

@@ -20,7 +20,6 @@ export default function AppCanvas({ ...props }) {
     <Canvas
       className={cn("pointer-events-none h-lvh! w-full")}
       dpr={[1, 2]}
-      eventPrefix="client"
       frameloop="always"
       camera={{
         far: 1000,
@@ -29,6 +28,27 @@ export default function AppCanvas({ ...props }) {
         position: [0, 17, 350],
       }}
       renderer={FORCE_WEBGL ? { forceWebGL: true } : true}
+      onCreated={(state) => {
+        state.setEvents({
+          compute: (event, nextState) => {
+            const pointerEvent = event as MouseEvent & {
+              offsetX?: number
+              offsetY?: number
+            }
+            const clientX = pointerEvent.clientX ?? pointerEvent.offsetX ?? 0
+            const clientY = pointerEvent.clientY ?? pointerEvent.offsetY ?? 0
+
+            const x = clientX - nextState.size.left
+            const y = clientY - nextState.size.top
+
+            nextState.pointer.set(
+              (x / nextState.size.width) * 2 - 1,
+              -(y / nextState.size.height) * 2 + 1
+            )
+            nextState.raycaster.setFromCamera(nextState.pointer, nextState.camera)
+          },
+        })
+      }}
       {...props}
     >
       <Scene />
