@@ -2,6 +2,8 @@
 
 Minimal Next.js starter with Tailwind CSS, WebGL helpers, TypeScript, and Basement defaults.
 
+based in this article : https://mofu-dev.com/en/blog/stable-fluids/
+
 ## Quick Start
 
 ```bash
